@@ -23,7 +23,7 @@ function App() {
 
   const [cards, setCards] = useState([]);
   const [showCardForm, setShowCardForm] = useState(false);
-  const [selectedBoard, setSelectedBoard] = useState(null);
+  const [selectedBoard] = useState(null);
 
 
   const createCard = (CardData) => {
