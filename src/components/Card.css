@@ -1,0 +1,56 @@
+/* INDIVIDUAL CARD */
+.card-message {
+  position: relative;
+  background-color: #f8f7ff;
+  padding: 20px;
+  padding-top: 35px;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  min-height: 130px;
+}
+
+/* DELETE BUTTON */
+.delete-button {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.delete-button:hover {
+  transform: scale(1.5);
+  opacity: 0.7;
+}
+
+/* CARD MESSAGE */
+.card-message p {
+  margin-top: 0;
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+/* CARD BUTTONS */
+.card-functions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.card-functions button {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.card-functions button:hover {
+  transform: scale(1.1);
+}
+
+.card-functions span {
+  font-size: 15px;
+}
