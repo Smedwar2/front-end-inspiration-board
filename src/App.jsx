@@ -1,5 +1,6 @@
 import './App.css'
 import BoardList from './components/BoardList.jsx'
+import { useState } from 'react'
 
 function App() {
   const boards = [
@@ -19,11 +20,21 @@ function App() {
     owner: "Nicky"
   }
 ]
+
+const [selectedBoardId, setSelectedBoardId] = useState(null)
+
+function handleBoardSelect(boardId) {
+    setSelectedBoardId(boardId)
+}
+
   return (
     <div>
       <h1>Inspiration Board</h1>
+      <p>Selected Board ID: {selectedBoardId}</p>
       <main> 
-        <BoardList boards={boards} />
+        <BoardList boards={boards}
+        onBoardSelect={handleBoardSelect}
+          />
       </main>
     </div>
 
