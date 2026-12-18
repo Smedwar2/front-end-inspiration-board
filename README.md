@@ -24,10 +24,10 @@ This is the React frontend for Inspiration Board. The Flask API lives in the bac
    - +1 button adds a like and updates the count on screen
    - X button deletes the card
 
-3. **Board image upload (proposed)**
-   - `ImageUpload`: choose an image file and upload it, with a loading state while it uploads
-   - The board shows the image as its background
-   - Remove the image
+3.  **Card image upload**
+   - `ImageUpload`: choose an image file and upload it using object storage, with a loading state while it uploads
+   - Display the uploaded image on its associated card
+   - Remove the image (if implemented)
 
 ### Additional Features
 
@@ -42,7 +42,8 @@ This is the React frontend for Inspiration Board. The Flask API lives in the bac
 - **Styling:** plain CSS, one file per component
 - **Tests:** Vitest and React Testing Library (not set up yet)
 - **CI:** GitHub Actions
-- **Hosting:** to be decided (for example Render, Netlify or Vercel)
+- **Hosting:** AWS Amplify proposed for frontend deployment
+- **Object storage:** AWS S3 proposed for image uploads
 
 ### Project directory
 
@@ -90,7 +91,7 @@ front-end-inspiration-board/
 └── README.md
 ```
 
-`BoardCards.jsx` is proposed as an additional component to manage cards state and functionality. Alternatively, `CardList.jsx` can manage this functionality directly.
+`CardList.jsx` will manage cards state and functionality directly.
 
 Test files will be added as components are developed.
 
@@ -100,7 +101,7 @@ Test files will be added as components are developed.
 flowchart LR
   subgraph Browser
     App["App.jsx"]
-    Cards["BoardCards or CardList"]
+    Cards["CardList.jsx"]
     API["src/api/<br/>Axios calls"]
     App -->|"selectedBoardId"| Cards
     App --> API
@@ -135,6 +136,7 @@ flowchart TD
   M --> O["Clear selection if the selected board was deleted"]
   O --> C
 ```
+**Current progress:** Board rendering and selection have been implemented using mock data. `App` passes the boards array and `handleBoardSelect` callback to `BoardList`. Each `Board` calls the callback with its board ID when selected, and `App` updates `selectedBoardId`. Backend integration is pending.
 
 ### User flow: cards (feature 2)
 
@@ -157,41 +159,37 @@ flowchart TD
   J --> B
 ```
 
-### User flow: board image upload (feature 3)
+### User flow: card image upload (feature 3)
+
+Proposed image upload flow:
 
 ```mermaid
 flowchart TD
-  A["Board is selected"] --> B["User chooses an image in ImageUpload"]
-  B --> C["User clicks Upload"]
-  C --> D["uploading = true"]
-  D --> E["uploadBoardImage sends multipart/form-data"]
-  E -->|"Error"| F["ImageUpload shows the error"]
-  E -->|"Success"| G["onImageUpload updates the board in state"]
-  G --> H["Board shows the background image"]
-  H --> I["User clicks Remove image"]
-  I --> J["deleteBoardImage, board updates in state"]
+  A["User chooses an image for a card"] --> B["User clicks Upload"]
+  B --> C["uploading = true"]
+  C --> D["Image is uploaded using object storage"]
+  D -->|"Error"| E["ImageUpload shows the error"]
+  D -->|"Success"| F["Card data is updated"]
+  F --> G["Card displays the uploaded image"]
 ```
 
 ### Components
 
-Proposed component structure:
+Planned component structure:
 
 ```mermaid
 flowchart TD
   App["App.jsx<br/>state: boards, selectedBoardId, showBoardForm"]
   App --> NBF["NewBoardForm.jsx"]
-  App --> BL["BoardList.jsx"]
-  BL --> Board["Board.jsx"]
-  App -->|"boardId"| BC["BoardCards.jsx<br/>state: cards"]
-  BC --> NCF["NewCardForm.jsx"]
-  BC --> CL["CardList.jsx"]
+  App -->|"boards, onBoardSelect"| BL["BoardList.jsx"]
+  BL -->|"board, onBoardSelect"| Board["Board.jsx"]
+  App -->|"Selected board ID"| CL["CardList.jsx<br/>state: cards"]
+  CL --> NCF["NewCardForm.jsx"]
   CL --> Card["Card.jsx"]
-  App --> IU["ImageUpload.jsx"]
+  Card --> IU["ImageUpload.jsx"]
 ```
 
-`BoardCards` is optional. If we decide to use fewer components, `CardList` can manage the cards state and functionality and render `NewCardForm` and `Card` directly.
-
-State and props are subject to change.
+The table below reflects the planned state and props, including features still in development.
 
 | Component | State | Props |
 |---|---|---|
@@ -199,13 +197,13 @@ State and props are subject to change.
 | `BoardList.jsx` | – | boards, selectedBoardId, onBoardSelect, onBoardDelete |
 | `Board.jsx` | – | board, isSelected, onBoardSelect, onBoardDelete |
 | `NewBoardForm.jsx` | title, owner, error | createNewBoard |
-| `BoardCards.jsx` (optional) | cards | boardId |
-| `CardList.jsx` | searchTerm, sortBy | cards, onCardLike, onCardDelete |
+| `CardList.jsx` | cards, searchTerm (optional), sortBy | Selected board ID |
 | `NewCardForm.jsx` | message, error | onCardCreate |
 | `Card.jsx` | – | card, onLike, onDelete |
-| `ImageUpload.jsx` | selectedFile, uploading, error | boardId, onImageUpload, onImageDelete |
+| `ImageUpload.jsx` | selectedFile, uploading, error | TBD |
 
-If `BoardCards` is not used, `CardList` will receive `boardId` and manage the cards state and API interactions.
+State and props are subject to change as development continues.
+
 
 ### API calls this repo makes
 
@@ -214,12 +212,12 @@ If `BoardCards` is not used, `CardList` will receive `boardId` and manage the ca
 | `getBoards` | GET `/boards` | `App` |
 | `createBoard` | POST `/boards` | `App` |
 | `deleteBoard` | DELETE `/boards/<board_id>` | `App` |
-| `getCards` | GET `/boards/<board_id>/cards` | `BoardCards` or `CardList` |
-| `createCard` | POST `/boards/<board_id>/cards` | `BoardCards` or `CardList` |
-| `deleteCard` | DELETE `/cards/<card_id>` | `BoardCards` or `CardList` |
-| `likeCard` | PUT `/cards/<card_id>/like` | `BoardCards` or `CardList` |
-| `uploadBoardImage` | POST `/boards/<board_id>/image` | `ImageUpload` |
-| `deleteBoardImage` | DELETE `/boards/<board_id>/image` | `ImageUpload` |
+| `getCards` | GET `/boards/<board_id>/cards` | `CardList` |
+| `createCard` | POST `/boards/<board_id>/cards` | `CardList` |
+| `deleteCard` | DELETE `/cards/<card_id>` | `CardList` |
+| `likeCard` | PUT `/cards/<card_id>/like` | `CardList` |
+
+Card image upload API endpoints are pending confirmation.
 
 Full request and response shapes are in the backend README.
 
@@ -242,7 +240,6 @@ Full request and response shapes are in the backend README.
 
 **Card frontend (Porselvi)**
 - Create `CardList`, `NewCardForm`, and `Card`
-- Decide whether to use `BoardCards` as an additional component
 - Manage cards state and functionality
 - Display the selected board's cards
 - Card creation, deletion, and the +1 button
@@ -251,9 +248,9 @@ Full request and response shapes are in the backend README.
 - Card form validation and errors
 - Component tests
 
-**Image upload frontend (Thais) — proposed**
+**Image upload frontend (Thais)**
 - Create the `ImageUpload` component and `imageApi.js`
-- Show the uploaded image as the board background
+- Display the uploaded image on its associated card
 - Coordinate image integration with the frontend and backend developers
 
 ### Getting started
@@ -282,7 +279,8 @@ npm test         # run the tests
 
 - **Boards live in `App`.** `App` manages the boards state and selected board ID and passes handlers down as props.
 - **BoardList displays the boards.** This keeps `App.jsx` a little cleaner and maintains consistency with `CardList`.
-- **Cards state is separate from boards state.** Either `BoardCards` or `CardList` will manage the cards state and functionality. This allows us to work independently without having to make unnecessary changes to each other's components and helps minimize potential merge conflicts.
+- **Board selection uses callback functions.** `App` passes `handleBoardSelect` through `BoardList` to each `Board`. When a board is clicked, its ID is passed back to `App` to update `selectedBoardId`.
+- **Cards state is separate from boards state.** `CardList` will manage the cards state and functionality. This allows us to work independently without having to make unnecessary changes to each other's components and helps minimize potential merge conflicts.
 - **App connects the board and card functionality.** When a board is selected, its ID is passed to the cards component through props.
 - **All API calls go through `src/api/`.** Components never call Axios directly, so the base URL and shared API configuration are in one place.
 - **State updates after the API answers.** We update state with what the backend returns, so the screen matches the database.
@@ -293,17 +291,3 @@ npm test         # run the tests
 The proposed component structure, state, props, and image implementation are open to feedback and revisions.
 
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
-
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
