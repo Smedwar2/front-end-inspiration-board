@@ -9,7 +9,7 @@ const Card = ({ card, handleLikesCount, deleteCard }) => {
         className='delete-button'
         onClick={() => {
           if (window.confirm('Are you sure you want to delete this card?')) {
-            deleteCard(card.id)
+            deleteCard(card.cardId)
           }
         }}
       >
@@ -19,9 +19,9 @@ const Card = ({ card, handleLikesCount, deleteCard }) => {
       <p>{card.message}</p>
       <div className='card-functions'>
 
-        <button className='decrease-button' onClick={() => handleLikesCount(card.id, -1)}>👎</button>
+        <button className='decrease-button' onClick={() => handleLikesCount(card.cardId, -1)}>👎</button>
         <span> 💕 {card.likesCount}</span>
-        <button className='increase-button' onClick={() => handleLikesCount(card.id, 1)}>👍</button>
+        <button className='increase-button' onClick={() => handleLikesCount(card.cardId, 1)}>👍</button>
 
       </div>
     </div >

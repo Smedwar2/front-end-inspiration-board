@@ -20,6 +20,6 @@ export const getDeleteAPI = (cardId) => {
     return axios.delete(`${kbaseURL}/cards/${cardId}`);
 };
 
-export const updateLikesAPI = (cardId, count) => {
-  return axios.patch(`${kbaseURL}/cards/${cardId}/like`,{count});
+export const updateLikesAPI = (cardId, delta) => {
+  return axios.put(`${kbaseURL}/cards/${cardId}/like`,{delta});
 };

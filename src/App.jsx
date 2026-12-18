@@ -10,10 +10,12 @@ const convertFromAPI = apiCard => {
   const newCard = {
     ...apiCard,
     likesCount: apiCard.likes_count,
-    boardId: apiCard.board_id
+    boardId: apiCard.board_id,
+    cardId: apiCard.card_id
   };
   delete newCard.likes_count;
   delete newCard.board_id;
+  delete newCard.card_id;
   return newCard;
 };
 
@@ -23,13 +25,13 @@ function App() {
 
   const [cards, setCards] = useState([]);
   const [showCardForm, setShowCardForm] = useState(false);
-  const [selectedBoard] = useState(null);
+  const [selectedBoardId] = useState(null);
 
 
   const createCard = (CardData) => {
-    if (!selectedBoard) return;
+    if (!selectedBoardId) return;
 
-    return CreateCardAPI(CardData, selectedBoard.id)
+    return CreateCardAPI(CardData, selectedBoardId)
       .then((newCardData) => {
         const convertedCard = convertFromAPI(newCardData);
         setCards((prevCards) => [
@@ -47,9 +49,9 @@ function App() {
 
 
   const getCards = useCallback(() => {
-    if (!selectedBoard) return;
+    if (!selectedBoardId) return;
 
-    return getCardsAPI(selectedBoard.id)
+    return getCardsAPI(selectedBoardId)
       .then((cards) => {
         const convertedCards = cards.map(card => convertFromAPI(card));
         setCards(convertedCards);
@@ -57,7 +59,7 @@ function App() {
       .catch((error) => {
         console.log("error getting cards", error);
       });
-  }, [selectedBoard]);
+  }, [selectedBoardId]);
 
   useEffect(() => {
     getCards();
@@ -69,7 +71,7 @@ function App() {
       .then(() => {
         setCards((prevCards) =>
           prevCards.map((card) =>
-            card.id === id
+            card.cardId === id
               ? {
                 ...card,
                 likesCount: Math.max(0, card.likesCount + count)
@@ -87,7 +89,7 @@ function App() {
     return getDeleteAPI(id)
       .then(() => {
         setCards((prevCards) =>
-          prevCards.filter(card => card.id !== id))
+          prevCards.filter(card => card.cardId !== id))
       })
       .catch(err => {
         console.log('error deleting card', err);
@@ -98,9 +100,10 @@ function App() {
 
   return (
     <div className='app'>
+
       <Header
         onNewCard={() => {
-          if (!selectedBoard) {
+          if (!selectedBoardId) {
             alert('Please select a board.');
             return;
           }
@@ -108,11 +111,14 @@ function App() {
         }}
       />
 
-      <main className="main-layout">
+
+
+
+      <div className="card-layout">
 
         <CardList
           cards={cards}
-          selectedBoard={selectedBoard}
+          selectedBoardId={selectedBoardId}
           handleLikesCount={handleLikesCount}
           deleteCard={deleteCard}
         />
@@ -122,7 +128,7 @@ function App() {
             onAddCard={createCard}
             onClose={() => setShowCardForm(false)} />
         )}
-      </main>
+      </div>
     </div>
   )
 

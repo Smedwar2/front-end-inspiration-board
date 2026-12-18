@@ -1,19 +1,18 @@
 import './NewCardForm.css';
 import PropTypes from 'prop-types';
-import { useId, useState } from 'react'
+import { useId, useState } from 'react';
 
 const NewCardForm = ({ onAddCard, onClose }) => {
 
   const id = useId();
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
-
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleChange = (event) => {
     setMessage(event.target.value);
     setError('');
-  }
-
+  };
 
   const handleSubmit = async (event) => {
     event.preventDefault();
@@ -33,6 +32,8 @@ const NewCardForm = ({ onAddCard, onClose }) => {
       likesCount: 0
     };
 
+    setIsSubmitting(true);
+
     try {
       await onAddCard(newCard);
       setMessage('');
@@ -40,15 +41,21 @@ const NewCardForm = ({ onAddCard, onClose }) => {
     } catch (error) {
       console.log('Failed to create card:', error);
       setError('Failed to create card. Please try again.');
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
   return (
     <section>
       <h2>Create a New Card</h2>
+
       <form onSubmit={handleSubmit}>
-        <div className='form-box'>
+
+        <div className="form-box">
+
           <label htmlFor={id}>Message</label>
+
           <input
             type="text"
             id={id}
@@ -58,19 +65,29 @@ const NewCardForm = ({ onAddCard, onClose }) => {
             maxLength={40}
             className={error ? 'input-error' : ''}
           />
+
           {error && (
-            <p className='error-message'>
+            <p className="error-message" role="alert">
               {error}
             </p>
           )}
+
         </div>
+
         <div className="form-buttons">
-          <button type="submit">
-            Add Card
+
+          <button type="submit" disabled={isSubmitting}>
+            {isSubmitting ? 'Adding...' : 'Add Card'}
           </button>
-          <button type="button" onClick={onClose}>
+
+          <button
+            type="button"
+            onClick={onClose}
+            disabled={isSubmitting}
+          >
             Cancel
           </button>
+
         </div>
       </form>
     </section>
@@ -83,4 +100,3 @@ NewCardForm.propTypes = {
 };
 
 export default NewCardForm;
-

@@ -2,24 +2,22 @@ import './CardList.css'
 import PropTypes from 'prop-types';
 import Card from './Card';
 
-const CardList = ({ cards, selectedBoard, handleLikesCount, deleteCard }) => {
+const CardList = ({ cards, selectedBoardId, handleLikesCount, deleteCard }) => {
 
-  const SelectedCards = selectedBoard
-    ? cards.filter((card) => card.boardId === selectedBoard.id)
-    : [];
+
 
   return (
 
     <section className='card-section'>
 
-      {selectedBoard && (
+      {selectedBoardId && (
         <div className='card-container'>
           <h2 className='card-title'> Cards </h2>
 
           <div className='card-list'>
-            {SelectedCards.map((card) => (
+            {cards.map((card) => (
               <Card
-                key={card.id}
+                key={card.cardId}
                 card={card}
                 handleLikesCount={handleLikesCount}
                 deleteCard={deleteCard}
@@ -33,7 +31,10 @@ const CardList = ({ cards, selectedBoard, handleLikesCount, deleteCard }) => {
 }
 CardList.propTypes = {
   cards: PropTypes.array.isRequired,
-  selectedBoard: PropTypes.object,
+  selectedBoardId: PropTypes.oneOfType([
+    PropTypes.string,
+    PropTypes.number
+  ]),
   handleLikesCount: PropTypes.func.isRequired,
   deleteCard: PropTypes.func.isRequired,
 };
