@@ -1,6 +1,8 @@
 import './App.css'
 import BoardList from './components/BoardList.jsx'
 import { useState } from 'react'
+import NewBoardForm from './components/NewBoardForm.jsx'
+
 
 function App() {
   const boards = [
@@ -32,6 +34,7 @@ function handleBoardSelect(boardId) {
       <h1>Inspiration Board</h1>
       <p>Selected Board ID: {selectedBoardId}</p>
       <main> 
+        <NewBoardForm />
         <BoardList boards={boards}
         onBoardSelect={handleBoardSelect}
           />
