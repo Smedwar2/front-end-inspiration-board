@@ -34,7 +34,7 @@ function createNewBoard(title, owner) {
       <p>Selected Board ID: {selectedBoardId}</p>
       <main> 
         <button type="button" onClick={() => setShowBoardForm(!showBoardForm)}>
-        New Board </button>   
+        {showBoardForm ? "Hide Form" : "New Board"} </button>   
         {showBoardForm && <NewBoardForm createNewBoard={createNewBoard} />}
         <BoardList boards={boards}
         onBoardSelect={handleBoardSelect}
