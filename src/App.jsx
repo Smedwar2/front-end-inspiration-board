@@ -19,15 +19,24 @@ function handleBoardSelect(boardId) {
     setSelectedBoardId(boardId)
 }
 function createNewBoard(title, owner) {
+  const boardIds = boards.map((board) => board.board_id);
+  
     const newBoard = {
-        board_id: boards.length + 1,
+        board_id: Math.max(0, ...boardIds) + 1,
         title: title,
         owner: owner
     };
 
     setBoards([...boards, newBoard]);
 }
+function deleteBoard(boardId) {
+    const updatedBoards = boards.filter((board) => board.board_id !== boardId);
+    setBoards(updatedBoards);
 
+    if (selectedBoardId === boardId) {
+        setSelectedBoardId(null);
+    }
+}
   return (
     <div>
       <h1>Inspiration Board</h1>
@@ -38,6 +47,7 @@ function createNewBoard(title, owner) {
         {showBoardForm && <NewBoardForm createNewBoard={createNewBoard} />}
         <BoardList boards={boards}
         onBoardSelect={handleBoardSelect}
+        onBoardDelete={deleteBoard}
           />
       </main>
     </div>
