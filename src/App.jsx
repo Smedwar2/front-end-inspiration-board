@@ -5,28 +5,26 @@ import NewBoardForm from './components/NewBoardForm.jsx'
 
 
 function App() {
-  const boards = [
-  {
-    board_id: 1,
-    title: "Fitness Goals",
-    owner: "Kodi"
-  },
-  {
-    board_id: 2,
-    title: "Travel Inspiration",
-    owner: "Shameka"
-  },
-  {
-    board_id: 3,
-    title: "Career Goals",
-    owner: "Nicky"
-  }
-]
+const [boards, setBoards] = useState([
+    {board_id: 1, title: "Fitness Goals", owner: "Kodi"},
+    {board_id: 2, title: "Travel Inspiration", owner: "Shameka"},
+    {board_id: 3, title: "Career Goals", owner: "Nicky"}
+]);
+
 
 const [selectedBoardId, setSelectedBoardId] = useState(null)
 
 function handleBoardSelect(boardId) {
     setSelectedBoardId(boardId)
+}
+function createNewBoard(title, owner) {
+    const newBoard = {
+        board_id: boards.length + 1,
+        title: title,
+        owner: owner
+    };
+
+    setBoards([...boards, newBoard]);
 }
 
   return (
@@ -34,7 +32,7 @@ function handleBoardSelect(boardId) {
       <h1>Inspiration Board</h1>
       <p>Selected Board ID: {selectedBoardId}</p>
       <main> 
-        <NewBoardForm />
+        <NewBoardForm createNewBoard={createNewBoard} />
         <BoardList boards={boards}
         onBoardSelect={handleBoardSelect}
           />

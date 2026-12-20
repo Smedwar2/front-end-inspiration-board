@@ -3,7 +3,7 @@ import { useState } from 'react';
 
 
 
-function NewBoardForm() {
+function NewBoardForm({ createNewBoard }) {
 
 const [title, setTitle] = useState("");
 const [owner, setOwner] = useState("");
@@ -17,9 +17,10 @@ function handleSubmit(event) {
 }
 
     setError("");
-
-    console.log(title);
-    console.log(owner);
+    
+    createNewBoard(title, owner);
+    setTitle("");
+    setOwner("");
 }
     return (
         <form onSubmit={handleSubmit}>
