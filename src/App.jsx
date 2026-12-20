@@ -13,6 +13,7 @@ const [boards, setBoards] = useState([
 
 
 const [selectedBoardId, setSelectedBoardId] = useState(null)
+const [showBoardForm, setShowBoardForm] = useState(false);
 
 function handleBoardSelect(boardId) {
     setSelectedBoardId(boardId)
@@ -32,7 +33,9 @@ function createNewBoard(title, owner) {
       <h1>Inspiration Board</h1>
       <p>Selected Board ID: {selectedBoardId}</p>
       <main> 
-        <NewBoardForm createNewBoard={createNewBoard} />
+        <button type="button" onClick={() => setShowBoardForm(!showBoardForm)}>
+        New Board </button>   
+        {showBoardForm && <NewBoardForm createNewBoard={createNewBoard} />}
         <BoardList boards={boards}
         onBoardSelect={handleBoardSelect}
           />
