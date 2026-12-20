@@ -7,13 +7,17 @@ function NewBoardForm() {
 
 const [title, setTitle] = useState("");
 const [owner, setOwner] = useState("");
+const [error, setError] = useState("");
 
 function handleSubmit(event) {
     event.preventDefault();
     if (title.trim() === "" || owner.trim() === "") {
-    console.log("Invalid form");
+    setError("Board title and owner name are required.");    
     return;
 }
+
+    setError("");
+
     console.log(title);
     console.log(owner);
 }
@@ -23,6 +27,7 @@ function handleSubmit(event) {
             <input type="text" value={title}  onChange={(event) => setTitle(event.target.value)} />
             <label>Owner Name</label>
             <input type="text"  value={owner} onChange={(event) => setOwner(event.target.value)}/>
+            <p>{error}</p>
         <button type="submit">Create Board</button>
         </form>
     );
