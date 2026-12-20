@@ -2,9 +2,3 @@
   padding: 30px;
   font-family: Arial, sans-serif;
 }
-
-.main-layout {
-  display: flex;
-  gap: 30px;
-  align-items: flex-start;
-}
