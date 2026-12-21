@@ -1,41 +1,57 @@
 import './App.css'
 import BoardList from './components/BoardList.jsx'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import NewBoardForm from './components/NewBoardForm.jsx'
 import CardSection from './components/CardSection';
+import { getBoardsAPI, createBoardAPI, deleteBoardAPI } from './api/boardApi';
 
 function App() {
-const [boards, setBoards] = useState([
-    {board_id: 1, title: "Fitness Goals", owner: "Kodi"},
-    {board_id: 2, title: "Travel Inspiration", owner: "Shameka"},
-    {board_id: 3, title: "Career Goals", owner: "Nicky"}
-]);
+const [boards, setBoards] = useState([]);
 
 
 const [selectedBoardId, setSelectedBoardId] = useState(null)
 const [showBoardForm, setShowBoardForm] = useState(false);
 
+useEffect(() => {
+    getBoardsAPI()
+        .then((data) => {
+            setBoards(data);
+        })
+        .catch((error) => {
+            console.error("Error getting boards:", error);
+        });
+}, []);
+
+
 function handleBoardSelect(boardId) {
     setSelectedBoardId(boardId)
 }
 function createNewBoard(title, owner) {
-  const boardIds = boards.map((board) => board.board_id);
-  
-    const newBoard = {
-        board_id: Math.max(0, ...boardIds) + 1,
+    const data = {
         title: title,
         owner: owner
     };
 
-    setBoards([...boards, newBoard]);
+    return createBoardAPI(data)
+        .then((newBoard) => {
+            setBoards((prevBoards) => [...prevBoards, newBoard]);
+        });
 }
+  
 function deleteBoard(boardId) {
-    const updatedBoards = boards.filter((board) => board.board_id !== boardId);
-    setBoards(updatedBoards);
+    return deleteBoardAPI(boardId)
+        .then(() => {
+            setBoards((prevBoards) =>
+                prevBoards.filter((board) => board.board_id !== boardId)
+            );
 
-    if (selectedBoardId === boardId) {
-        setSelectedBoardId(null);
-    }
+            if (selectedBoardId === boardId) {
+                setSelectedBoardId(null);
+            }
+        })
+        .catch((error) => {
+            console.error("Error deleting board:", error);
+        });
 }
   return (
     <div className='app'>
