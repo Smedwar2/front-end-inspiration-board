@@ -3,7 +3,7 @@ import BoardList from './components/BoardList.jsx'
 import { useState, useEffect } from 'react'
 import NewBoardForm from './components/NewBoardForm.jsx'
 import CardSection from './components/CardSection';
-import { getBoardsAPI, createBoardAPI, deleteBoardAPI } from './api/boardApi';
+import { getBoardsAPI, createBoardAPI, deleteBoardAPI, updateBoardAPI } from './api/boardApi';
 
 function App() {
 const [boards, setBoards] = useState([]);
@@ -53,6 +53,24 @@ function deleteBoard(boardId) {
             console.error("Error deleting board:", error);
         });
 }
+
+function updateBoard(boardId, title, owner) {
+    const data = {
+        title: title.trim(),
+        owner: owner.trim()
+    };
+
+    return updateBoardAPI(boardId, data)
+        .then(() => {
+            setBoards((prevBoards) =>
+                prevBoards.map((board) =>
+                    board.board_id === boardId
+                        ? { ...board, ...data }
+                        : board
+                )
+            );
+        });
+}
   return (
     <div className='app'>
       <h1>Inspiration Board</h1>
@@ -63,7 +81,9 @@ function deleteBoard(boardId) {
         {showBoardForm && <NewBoardForm createNewBoard={createNewBoard} />}
         <BoardList boards={boards}
         onBoardSelect={handleBoardSelect}
-        onBoardDelete={deleteBoard} />
+        onBoardDelete={deleteBoard} 
+        onBoardUpdate={updateBoard} 
+        />
 
       <CardSection selectedBoardId={selectedBoardId}/>
       </main>
