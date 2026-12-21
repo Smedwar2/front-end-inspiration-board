@@ -2,7 +2,7 @@ import './App.css'
 import BoardList from './components/BoardList.jsx'
 import { useState } from 'react'
 import NewBoardForm from './components/NewBoardForm.jsx'
-
+import CardSection from './components/CardSection';
 
 function App() {
 const [boards, setBoards] = useState([
@@ -38,7 +38,7 @@ function deleteBoard(boardId) {
     }
 }
   return (
-    <div>
+    <div className='app'>
       <h1>Inspiration Board</h1>
       <p>Selected Board ID: {selectedBoardId}</p>
       <main> 
@@ -47,14 +47,15 @@ function deleteBoard(boardId) {
         {showBoardForm && <NewBoardForm createNewBoard={createNewBoard} />}
         <BoardList boards={boards}
         onBoardSelect={handleBoardSelect}
-        onBoardDelete={deleteBoard}
-          />
+        onBoardDelete={deleteBoard} />
+
+      <CardSection selectedBoardId={selectedBoardId}/>
       </main>
     </div>
 
 
   )
-}
 
+};
 export default App
 
