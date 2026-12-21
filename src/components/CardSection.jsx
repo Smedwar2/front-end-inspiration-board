@@ -110,7 +110,6 @@ const CardSection = ({ selectedBoardId }) => {
 
         <CardList
           cards={cards}
-          selectedBoardId={selectedBoardId}
           handleLikesCount={handleLikesCount}
           deleteCard={deleteCard}
         />
