@@ -8,7 +8,7 @@ function App() {
 
   return (
     <div className='app'>
-      <CardSection selectedBoardId={selectedBoard?.id} />
+      <CardSection selectedBoardId={selectedBoard?.boardId} />
 
 
     </div>

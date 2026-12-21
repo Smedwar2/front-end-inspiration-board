@@ -108,12 +108,14 @@ const CardSection = ({ selectedBoardId }) => {
 
       <div className="card-layout">
 
-        <CardList
-          cards={cards}
-          selectedBoardId={selectedBoardId}
-          handleLikesCount={handleLikesCount}
-          deleteCard={deleteCard}
-        />
+        {selectedBoardId && (
+          <CardList
+            cards={cards}
+            handleLikesCount={handleLikesCount}
+            deleteCard={deleteCard}
+          />
+        )}
+
 
         {showCardForm && (
           <NewCardForm
