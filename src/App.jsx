@@ -7,8 +7,6 @@ import { getBoardsAPI, createBoardAPI, deleteBoardAPI, updateBoardAPI } from './
 
 function App() {
   const [boards, setBoards] = useState([]);
-
-
   const [selectedBoardId, setSelectedBoardId] = useState(null)
   const [showBoardForm, setShowBoardForm] = useState(false);
 
