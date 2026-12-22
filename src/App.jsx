@@ -1,18 +1,97 @@
-import { useState } from 'react'
 import './App.css'
+import BoardList from './components/BoardList.jsx'
+import { useState, useEffect } from 'react'
+import NewBoardForm from './components/NewBoardForm.jsx'
 import CardSection from './components/CardSection';
+import { getBoardsAPI, createBoardAPI, deleteBoardAPI, updateBoardAPI } from './api/boardApi';
 
 function App() {
-  const [selectedBoard] = useState(null);
+const [boards, setBoards] = useState([]);
 
 
+const [selectedBoardId, setSelectedBoardId] = useState(null)
+const [showBoardForm, setShowBoardForm] = useState(false);
+
+useEffect(() => {
+    getBoardsAPI()
+        .then((data) => {
+            setBoards(data);
+        })
+        .catch((error) => {
+            console.error("Error getting boards:", error);
+        });
+}, []);
+
+
+function handleBoardSelect(boardId) {
+    setSelectedBoardId(boardId)
+}
+function createNewBoard(title, owner) {
+    const data = {
+        title: title,
+        owner: owner
+    };
+
+    return createBoardAPI(data)
+        .then((newBoard) => {
+            setBoards((prevBoards) => [...prevBoards, newBoard]);
+        });
+}
+  
+function deleteBoard(boardId) {
+    return deleteBoardAPI(boardId)
+        .then(() => {
+            setBoards((prevBoards) =>
+                prevBoards.filter((board) => board.board_id !== boardId)
+            );
+
+            if (selectedBoardId === boardId) {
+                setSelectedBoardId(null);
+            }
+        })
+        .catch((error) => {
+            console.error("Error deleting board:", error);
+        });
+}
+
+function updateBoard(boardId, title, owner) {
+    const data = {
+        title: title.trim(),
+        owner: owner.trim()
+    };
+
+    return updateBoardAPI(boardId, data)
+        .then(() => {
+            setBoards((prevBoards) =>
+                prevBoards.map((board) =>
+                    board.board_id === boardId
+                        ? { ...board, ...data }
+                        : board
+                )
+            );
+        });
+}
   return (
     <div className='app'>
-      <CardSection selectedBoardId={selectedBoard?.boardId} />
+      <h1>Inspiration Board</h1>
+      <p>Selected Board ID: {selectedBoardId}</p>
+      <main> 
+        <button type="button" onClick={() => setShowBoardForm(!showBoardForm)}>
+        {showBoardForm ? "Hide Form" : "New Board"} </button>   
+        {showBoardForm && <NewBoardForm createNewBoard={createNewBoard} />}
+        <BoardList boards={boards}
+        onBoardSelect={handleBoardSelect}
+        onBoardDelete={deleteBoard} 
+        onBoardUpdate={updateBoard} 
+        />
 
-
+      <CardSection selectedBoardId={selectedBoardId}/>
+      </main>
     </div>
+
+
   )
 
 };
 export default App
+

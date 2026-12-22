@@ -81,7 +81,7 @@ front-end-inspiration-board/
 │   ├── App.css
 │   ├── main.jsx
 │   └── index.css
-├── .env                        # VITE_BACKEND_URL (not committed)
+├── .env                        # VITE_APP_BACKEND_URL (not committed)
 ├── .gitignore
 ├── eslint.config.js
 ├── index.html
@@ -262,7 +262,7 @@ npm install
 Create a `.env` file in the root directory if one does not already exist:
 
 ```
-VITE_BACKEND_URL=http://localhost:5000
+VITE_APP_BACKEND_URL=http://localhost:5000
 ```
 
 ```bash
