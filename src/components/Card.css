@@ -1,0 +1,126 @@
+.card-message {
+  position: relative;
+  display: flex;
+  min-height: 188px;
+  flex-direction: column;
+  padding: 27px 22px 18px;
+  overflow: hidden;
+  border: 1px solid rgba(35, 58, 60, 0.06);
+  border-radius: 16px 16px 16px 5px;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.46), transparent 58%),
+    #f5e7c9;
+  box-shadow: 0 8px 18px rgba(61, 61, 44, 0.08);
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+.card-message:nth-child(4n + 2) {
+  border-radius: 16px 5px 16px 16px;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.5), transparent 58%),
+    #dcece4;
+}
+
+.card-message:nth-child(4n + 3) {
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.5), transparent 58%),
+    #f5dfd7;
+}
+
+.card-message:nth-child(4n) {
+  border-radius: 5px 16px 16px 16px;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.5), transparent 58%),
+    #e5e5f1;
+}
+
+.card-message::before {
+  position: absolute;
+  top: 12px;
+  left: 18px;
+  width: 8px;
+  height: 8px;
+  border: 2px solid rgba(35, 58, 60, 0.16);
+  border-radius: 50%;
+  background: rgba(255, 253, 248, 0.8);
+  content: "";
+}
+
+.card-message:hover {
+  z-index: 1;
+  transform: translateY(-4px) rotate(-0.5deg);
+  box-shadow: 0 15px 26px rgba(61, 61, 44, 0.12);
+}
+
+.delete-button {
+  position: absolute;
+  top: 8px;
+  right: 9px;
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 253, 248, 0.5);
+  color: #66716d;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: color 160ms ease, background 160ms ease, transform 160ms ease;
+}
+
+.delete-button:hover {
+  transform: rotate(90deg);
+  background: #fffdf8;
+  color: #b95142;
+}
+
+.card-message p {
+  margin: 5px 0 22px;
+  color: #304443;
+  font-size: 1.65rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.card-functions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid rgba(35, 58, 60, 0.1);
+}
+
+.card-functions button {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border: none;
+  border-radius: 9px;
+  background: rgba(255, 253, 248, 0.55);
+  cursor: pointer;
+  font-size: 0.93rem;
+  transition: transform 160ms ease, background 160ms ease;
+}
+
+.card-functions button:hover,
+.card-functions button:focus-visible {
+  transform: translateY(-2px);
+  background: #fffdf8;
+}
+
+.card-functions span {
+  color: #586661;
+  font-size: 0.8rem;
+  font-weight: 650;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-message,
+  .delete-button,
+  .card-functions button {
+    transition: none;
+  }
+}

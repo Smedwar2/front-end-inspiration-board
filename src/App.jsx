@@ -1,60 +1,96 @@
 import './App.css'
 import BoardList from './components/BoardList.jsx'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import NewBoardForm from './components/NewBoardForm.jsx'
-
+import CardSection from './components/CardSection';
+import { getBoardsAPI, createBoardAPI, deleteBoardAPI, updateBoardAPI } from './api/boardApi';
 
 function App() {
-const [boards, setBoards] = useState([
-    {board_id: 1, title: "Fitness Goals", owner: "Kodi"},
-    {board_id: 2, title: "Travel Inspiration", owner: "Shameka"},
-    {board_id: 3, title: "Career Goals", owner: "Nicky"}
-]);
+  const [boards, setBoards] = useState([]);
 
 
-const [selectedBoardId, setSelectedBoardId] = useState(null)
-const [showBoardForm, setShowBoardForm] = useState(false);
+  const [selectedBoardId, setSelectedBoardId] = useState(null)
+  const [showBoardForm, setShowBoardForm] = useState(false);
 
-function handleBoardSelect(boardId) {
+  useEffect(() => {
+    getBoardsAPI()
+      .then((data) => {
+        setBoards(data);
+      })
+      .catch((error) => {
+        console.error("Error getting boards:", error);
+      });
+  }, []);
+
+
+  function handleBoardSelect(boardId) {
     setSelectedBoardId(boardId)
-}
-function createNewBoard(title, owner) {
-  const boardIds = boards.map((board) => board.board_id);
-  
-    const newBoard = {
-        board_id: Math.max(0, ...boardIds) + 1,
-        title: title,
-        owner: owner
+  }
+  function createNewBoard(title, owner) {
+    const data = {
+      title: title,
+      owner: owner
     };
 
-    setBoards([...boards, newBoard]);
-}
-function deleteBoard(boardId) {
-    const updatedBoards = boards.filter((board) => board.board_id !== boardId);
-    setBoards(updatedBoards);
+    return createBoardAPI(data)
+      .then((newBoard) => {
+        setBoards((prevBoards) => [...prevBoards, newBoard]);
+      });
+  }
 
-    if (selectedBoardId === boardId) {
-        setSelectedBoardId(null);
-    }
-}
+  function deleteBoard(boardId) {
+    return deleteBoardAPI(boardId)
+      .then(() => {
+        setBoards((prevBoards) =>
+          prevBoards.filter((board) => board.board_id !== boardId)
+        );
+
+        if (selectedBoardId === boardId) {
+          setSelectedBoardId(null);
+        }
+      })
+      .catch((error) => {
+        console.error("Error deleting board:", error);
+      });
+  }
+
+  function updateBoard(boardId, title, owner) {
+    const data = {
+      title: title.trim(),
+      owner: owner.trim()
+    };
+
+    return updateBoardAPI(boardId, data)
+      .then(() => {
+        setBoards((prevBoards) =>
+          prevBoards.map((board) =>
+            board.board_id === boardId
+              ? { ...board, ...data }
+              : board
+          )
+        );
+      });
+  }
   return (
-    <div>
-      <h1>Inspiration Board</h1>
+    <div className='app'>
+
       <p>Selected Board ID: {selectedBoardId}</p>
-      <main> 
+      <main>
         <button type="button" onClick={() => setShowBoardForm(!showBoardForm)}>
-        {showBoardForm ? "Hide Form" : "New Board"} </button>   
+          {showBoardForm ? "Hide Form" : "New Board"} </button>
         {showBoardForm && <NewBoardForm createNewBoard={createNewBoard} />}
         <BoardList boards={boards}
-        onBoardSelect={handleBoardSelect}
-        onBoardDelete={deleteBoard}
-          />
+          onBoardSelect={handleBoardSelect}
+          onBoardDelete={deleteBoard}
+          onBoardUpdate={updateBoard}
+        />
+
+        <CardSection selectedBoardId={selectedBoardId} />
       </main>
     </div>
 
 
   )
-}
 
+};
 export default App
-

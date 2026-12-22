@@ -1,0 +1,100 @@
+.new-card-form {
+  position: fixed;
+  z-index: 5;
+  top: 50%;
+  left: 50%;
+  width: min(calc(100vw - 32px), 460px);
+  padding: 30px;
+  transform: translate(-50%, -50%);
+  border: 1px solid rgba(35, 58, 60, 0.09);
+  border-radius: 20px;
+  background: var(--paper);
+  box-shadow: 0 0 0 100vmax rgba(27, 44, 43, 0.38), 0 24px 70px rgba(20, 38, 35, 0.2);
+}
+
+.new-card-form h2 {
+  margin: 0 0 22px;
+  color: var(--ink);
+  font-size: 1.65rem;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+
+.form-box {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-bottom: 20px;
+}
+
+.form-box label {
+  color: #52615e;
+  font-size: 0.85rem;
+  font-weight: 650;
+}
+
+.form-box input {
+  min-height: 48px;
+  padding: 11px 13px;
+  border: 1px solid rgba(35, 58, 60, 0.17);
+  border-radius: 11px;
+  background: #fffefa;
+  color: var(--ink);
+  font-size: 0.95rem;
+}
+
+.form-box input:focus {
+  border-color: var(--sea);
+  outline: 3px solid rgba(23, 107, 104, 0.12);
+}
+
+.input-error {
+  border-color: #c64d3c !important;
+}
+
+.error-message {
+  color: #b34436;
+  font-size: 0.83rem;
+  margin: 0;
+}
+
+.form-buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.form-buttons button {
+  min-height: 43px;
+  padding: 0 17px;
+  border: none;
+  border-radius: 11px;
+  cursor: pointer;
+  font-size: 0.87rem;
+  font-weight: 650;
+  transition: background 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.form-buttons button[type="submit"] {
+  background: var(--sea);
+  color: white;
+}
+
+.form-buttons button[type="submit"]:hover {
+  background: var(--sea-dark);
+}
+
+.form-buttons button[type="button"] {
+  border: 1px solid rgba(35, 58, 60, 0.12);
+  background: transparent;
+  color: #52615e;
+}
+
+.form-buttons button[type="button"]:hover {
+  background: #f1eee5;
+  color: var(--ink);
+}
+
+.form-buttons button:active {
+  transform: scale(0.98);
+}

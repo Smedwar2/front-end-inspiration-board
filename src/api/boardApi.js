@@ -18,3 +18,7 @@ export const createBoardAPI = (data) => {
 export const deleteBoardAPI = (boardId) => {
     return axios.delete(`${kbaseURL}/boards/${boardId}`);
 };
+
+export const updateBoardAPI = (boardId, data) => {
+    return axios.put(`${kbaseURL}/boards/${boardId}`, data);
+};
