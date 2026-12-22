@@ -1,5 +1,4 @@
 import { useState, useEffect, useCallback } from 'react';
-import Header from './header';
 import CardList from "./CardList";
 import NewCardForm from './NewCardForm';
 import { CreateCardAPI, getCardsAPI, getDeleteAPI, updateLikesAPI } from '../api/cardApi';
@@ -19,10 +18,8 @@ const convertFromAPI = apiCard => {
 };
 
 
-const CardSection = ({ selectedBoardId }) => {
+const CardSection = ({ selectedBoardId, openNewCard, setOpenNewCard }) => {
   const [cards, setCards] = useState([]);
-  const [showCardForm, setShowCardForm] = useState(false);
-
 
   const createCard = (CardData) => {
     if (!selectedBoardId) return;
@@ -35,7 +32,7 @@ const CardSection = ({ selectedBoardId }) => {
           convertedCard
         ]);
 
-        setShowCardForm(false);
+        setOpenNewCard(false);
       })
       .catch((error) => {
         console.error("Error creating card:", error);
@@ -100,36 +97,25 @@ const CardSection = ({ selectedBoardId }) => {
 
 
   return (
-    <div className='header-section'>
 
-      <Header
-        onNewCard={() => {
-          if (!selectedBoardId) {
-            alert('Please select a board.');
-            return;
-          }
-          setShowCardForm(true);
-        }}
-      />
+    <div className="card-layout">
 
-      <div className="card-layout">
-
-        {selectedBoardId && (
-          <CardList
-            cards={cards}
-            handleLikesCount={handleLikesCount}
-            deleteCard={deleteCard}
-          />
-        )}
+      {selectedBoardId && (
+        <CardList
+          cards={cards}
+          handleLikesCount={handleLikesCount}
+          deleteCard={deleteCard}
+        />
+      )}
 
 
-        {showCardForm && (
-          <NewCardForm
-            onAddCard={createCard}
-            onClose={() => setShowCardForm(false)} />
-        )}
-      </div>
+      {openNewCard && selectedBoardId && (
+        <NewCardForm
+          onAddCard={createCard}
+          onClose={() => setOpenNewCard(false)} />
+      )}
     </div>
+
   )
 };
 export default CardSection;

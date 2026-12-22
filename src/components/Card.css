@@ -1,9 +1,10 @@
+
 .card-message {
   position: relative;
   display: flex;
-  min-height: 188px;
+  min-height: 170px;
   flex-direction: column;
-  padding: 27px 22px 18px;
+  padding: 25px 20px 16px;
   overflow: hidden;
   border: 1px solid rgba(35, 58, 60, 0.06);
   border-radius: 16px 16px 16px 5px;
@@ -52,20 +53,21 @@
   box-shadow: 0 15px 26px rgba(61, 61, 44, 0.12);
 }
 
+/* Delete button */
 .delete-button {
   position: absolute;
   top: 8px;
   right: 9px;
   display: grid;
-  width: 30px;
-  height: 30px;
+  width: 28px;
+  height: 28px;
   place-items: center;
   border: none;
   border-radius: 50%;
   background: rgba(255, 253, 248, 0.5);
   color: #66716d;
   cursor: pointer;
-  font-size: 0.95rem;
+  font-size: 0.85rem;
   transition: color 160ms ease, background 160ms ease, transform 160ms ease;
 }
 
@@ -75,33 +77,36 @@
   color: #b95142;
 }
 
+/* Card text */
 .card-message p {
-  margin: 5px 0 22px;
+  margin: 8px 0 18px;
   color: #304443;
-  font-size: 1.65rem;
-  font-weight: 600;
-  line-height: 1.2;
+  font-family: 'Lora', serif;
+  font-size: 1.1rem;
+  font-weight: 500;
+  line-height: 1.5;
 }
 
+/* Card actions */
 .card-functions {
   display: flex;
   align-items: center;
   gap: 10px;
   margin-top: auto;
-  padding-top: 12px;
+  padding-top: 10px;
   border-top: 1px solid rgba(35, 58, 60, 0.1);
 }
 
 .card-functions button {
   display: grid;
-  width: 30px;
-  height: 30px;
+  width: 28px;
+  height: 28px;
   place-items: center;
   border: none;
   border-radius: 9px;
   background: rgba(255, 253, 248, 0.55);
   cursor: pointer;
-  font-size: 0.93rem;
+  font-size: 0.85rem;
   transition: transform 160ms ease, background 160ms ease;
 }
 
@@ -113,8 +118,19 @@
 
 .card-functions span {
   color: #586661;
-  font-size: 0.8rem;
-  font-weight: 650;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+@media (max-width: 480px) {
+  .card-message {
+    min-height: 155px;
+    padding: 24px 17px 14px;
+  }
+
+  .card-message p {
+    font-size: 1rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

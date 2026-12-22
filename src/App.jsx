@@ -1,4 +1,5 @@
 import './App.css'
+import Header from './components/header';
 import BoardList from './components/BoardList.jsx'
 import { useState, useEffect } from 'react'
 import NewBoardForm from './components/NewBoardForm.jsx'
@@ -11,6 +12,7 @@ function App() {
 
   const [selectedBoardId, setSelectedBoardId] = useState(null)
   const [showBoardForm, setShowBoardForm] = useState(false);
+  const [openNewCard, setOpenNewCard] = useState(false);
 
   useEffect(() => {
     getBoardsAPI()
@@ -73,7 +75,19 @@ function App() {
   }
   return (
     <div className='app'>
-      <h1>Inspiration Board</h1>
+      <div className='header-section'>
+        <Header
+          onNewCard={() => {
+            if (!selectedBoardId) {
+              alert('Please select a board.');
+              return;
+            }
+
+            setOpenNewCard(true);
+          }}
+        />
+      </div>
+
       <p>Selected Board ID: {selectedBoardId}</p>
       <main>
         <button type="button" onClick={() => setShowBoardForm(!showBoardForm)}>
@@ -85,7 +99,11 @@ function App() {
           onBoardUpdate={updateBoard}
         />
 
-        <CardSection selectedBoardId={selectedBoardId} />
+        <CardSection
+          selectedBoardId={selectedBoardId}
+          openNewCard={openNewCard}
+          setOpenNewCard={setOpenNewCard}
+        />
       </main>
     </div>
 
