@@ -17,10 +17,15 @@ function handleSubmit(event) {
 }
 
     setError("");
-    
-    createNewBoard(title, owner);
-    setTitle("");
-    setOwner("");
+
+createNewBoard(title, owner)
+    .then(() => {
+        setTitle("");
+        setOwner("");
+    })
+    .catch((error) => {
+        setError(error.response?.data?.details || "Unable to create board.");
+    });
 }
     return (
         <form onSubmit={handleSubmit}>

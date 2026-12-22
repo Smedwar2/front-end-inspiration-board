@@ -1,6 +1,6 @@
 import Board from './Board.jsx';
 
-function BoardList({ boards, onBoardSelect, onBoardDelete }) {
+function BoardList({ boards, onBoardSelect, onBoardDelete, onBoardUpdate  }) {
     return (
         <div>
             {boards.map((board) => (
@@ -9,6 +9,7 @@ function BoardList({ boards, onBoardSelect, onBoardDelete }) {
                     board={board} 
                     onBoardSelect={onBoardSelect}
                     onBoardDelete={onBoardDelete}
+                    onBoardUpdate={onBoardUpdate}
                 />
             ))}
         </div>
