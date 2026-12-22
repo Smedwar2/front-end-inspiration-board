@@ -11,6 +11,7 @@ export const CreateCardAPI = (data, boardId) => {
 export const getCardsAPI = (boardId) => {
     return axios.get(`${kbaseURL}/boards/${boardId}/cards`)
         .then((response) => {
+          console.log("FULL API RESPONSE:", response.data);
           return response.data.cards;
         });
 };

@@ -1,4 +1,9 @@
 .app {
   padding: 30px;
-  font-family: Arial, sans-serif;
+  font-family: 'Lora', serif;
+}
+
+.app main {
+  display: flex;
+  flex-direction: column;
 }

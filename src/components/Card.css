@@ -1,56 +1,142 @@
-/* INDIVIDUAL CARD */
+
 .card-message {
   position: relative;
-  background-color: #f8f7ff;
-  padding: 20px;
-  padding-top: 35px;
-  border-radius: 12px;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
-  min-height: 130px;
+  display: flex;
+  min-height: 170px;
+  flex-direction: column;
+  padding: 25px 20px 16px;
+  overflow: hidden;
+  border: 1px solid rgba(35, 58, 60, 0.06);
+  border-radius: 16px 16px 16px 5px;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.46), transparent 58%),
+    #f5e7c9;
+  box-shadow: 0 8px 18px rgba(61, 61, 44, 0.08);
+  transition: transform 200ms ease, box-shadow 200ms ease;
 }
 
-/* DELETE BUTTON */
+.card-message:nth-child(4n + 2) {
+  border-radius: 16px 5px 16px 16px;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.5), transparent 58%),
+    #dcece4;
+}
+
+.card-message:nth-child(4n + 3) {
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.5), transparent 58%),
+    #f5dfd7;
+}
+
+.card-message:nth-child(4n) {
+  border-radius: 5px 16px 16px 16px;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.5), transparent 58%),
+    #e5e5f1;
+}
+
+.card-message::before {
+  position: absolute;
+  top: 12px;
+  left: 18px;
+  width: 8px;
+  height: 8px;
+  border: 2px solid rgba(35, 58, 60, 0.16);
+  border-radius: 50%;
+  background: rgba(255, 253, 248, 0.8);
+  content: "";
+}
+
+.card-message:hover {
+  z-index: 1;
+  transform: translateY(-4px) rotate(-0.5deg);
+  box-shadow: 0 15px 26px rgba(61, 61, 44, 0.12);
+}
+
+/* Delete button */
 .delete-button {
   position: absolute;
-  top: 10px;
-  right: 10px;
+  top: 8px;
+  right: 9px;
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
   border: none;
-  background: transparent;
+  border-radius: 50%;
+  background: rgba(255, 253, 248, 0.5);
+  color: #66716d;
   cursor: pointer;
-  font-size: 16px;
+  font-size: 0.85rem;
+  transition: color 160ms ease, background 160ms ease, transform 160ms ease;
 }
 
 .delete-button:hover {
-  transform: scale(1.5);
-  opacity: 0.7;
+  transform: rotate(90deg);
+  background: #fffdf8;
+  color: #b95142;
 }
 
-/* CARD MESSAGE */
+/* Card text */
 .card-message p {
-  margin-top: 0;
-  margin-bottom: 20px;
+  margin: 8px 0 18px;
+  color: #304443;
+  font-family: 'Lora', serif;
+  font-size: 1.1rem;
+  font-weight: 500;
   line-height: 1.5;
 }
 
-/* CARD BUTTONS */
+/* Card actions */
 .card-functions {
   display: flex;
   align-items: center;
   gap: 10px;
   margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid rgba(35, 58, 60, 0.1);
 }
 
 .card-functions button {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
   border: none;
-  background: transparent;
+  border-radius: 9px;
+  background: rgba(255, 253, 248, 0.55);
   cursor: pointer;
-  font-size: 18px;
+  font-size: 0.85rem;
+  transition: transform 160ms ease, background 160ms ease;
 }
 
-.card-functions button:hover {
-  transform: scale(1.1);
+.card-functions button:hover,
+.card-functions button:focus-visible {
+  transform: translateY(-2px);
+  background: #fffdf8;
 }
 
 .card-functions span {
-  font-size: 15px;
+  color: #586661;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+@media (max-width: 480px) {
+  .card-message {
+    min-height: 155px;
+    padding: 24px 17px 14px;
+  }
+
+  .card-message p {
+    font-size: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-message,
+  .delete-button,
+  .card-functions button {
+    transition: none;
+  }
 }
