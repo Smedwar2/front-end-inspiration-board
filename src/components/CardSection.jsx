@@ -100,6 +100,12 @@ const CardSection = ({ selectedBoardId, openNewCard, setOpenNewCard }) => {
 
     <div className="card-layout">
 
+      {openNewCard && selectedBoardId && (
+        <NewCardForm
+          onAddCard={createCard}
+          onClose={() => setOpenNewCard(false)} />
+      )}
+
       {selectedBoardId && (
         <CardList
           cards={cards}
@@ -109,17 +115,9 @@ const CardSection = ({ selectedBoardId, openNewCard, setOpenNewCard }) => {
       )}
 
 
-      {openNewCard && selectedBoardId && (
-        <NewCardForm
-          onAddCard={createCard}
-          onClose={() => setOpenNewCard(false)} />
-      )}
+
     </div>
 
   )
 };
 export default CardSection;
-
-
-
-

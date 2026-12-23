@@ -33,21 +33,22 @@ const CardList = ({ cards, handleLikesCount, deleteCard }) => {
       <div className='card-container'>
         {cards.length > 0 && (
           <>
-            <h2 className='card-title'> Cards </h2>
+            <h2 className='card-title'> Breakdown steps </h2>
+            <div className='sort-option'>
+              <label htmlFor='sort-select' className='sort-control'> Sort By </label>
 
-            <label htmlFor='sort-select' className='sort-control'> Sort By </label>
-
-            <select
-              id="sort-select"
-              className='sort-select'
-              value={sortOption}
-              onChange={(e) => setSortOption(e.target.value)}
-            >
-              <option value='none'>None</option>
-              <option value='likes'>Most Liked</option>
-              <option value='alphabetical'>Alphabetical</option>
-              <option value='id'>Id</option>
-            </select>
+              <select
+                id="sort-select"
+                className='sort-select'
+                value={sortOption}
+                onChange={(e) => setSortOption(e.target.value)}
+              >
+                <option value='none'>None</option>
+                <option value='likes'>Most Liked</option>
+                <option value='alphabetical'>Alphabetical</option>
+                <option value='id'>Id</option>
+              </select>
+            </div>
           </>
         )}
 
