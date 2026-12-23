@@ -47,7 +47,7 @@ const NewCardForm = ({ onAddCard, onClose }) => {
   };
 
   return (
-    <section>
+    <section className="new-card-form">
       <h2>Create a New Card</h2>
 
       <form onSubmit={handleSubmit}>
