@@ -1,0 +1,42 @@
+.new-board-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    margin-bottom: 16px;
+}
+
+.new-board-form label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #30343b;
+}
+
+.new-board-form input {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #d8d2c8;
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-family: inherit;
+}
+
+.new-board-form button {
+    background-color: #dce8d5;
+    color: #30343b;
+    border: none;
+    border-radius: 6px;
+    padding: 10px;
+    font-family: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 4px;
+}
+
+.new-board-form p {
+    color: #b42318;
+    font-size: 12px;
+    margin: 0;
+}

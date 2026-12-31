@@ -1,6 +1,7 @@
 import { useState } from 'react';
+import './Board.css';
 
-function Board({ board, onBoardSelect, onBoardDelete, onBoardUpdate }) {
+function Board({ board, isSelected, onBoardSelect, onBoardDelete, onBoardUpdate }) {
 
     const [isEditing, setIsEditing] = useState(false);
     const [title, setTitle] = useState(board.title);
@@ -26,21 +27,30 @@ function Board({ board, onBoardSelect, onBoardDelete, onBoardUpdate }) {
     }
 
     return (
-        <div onClick={() => onBoardSelect(board.board_id)}>
+        <div className={`board ${isSelected ? "board--selected" : ""}`}>
             {isEditing ? (
-                <div onClick={(event) => event.stopPropagation()}>
+                <div className="board-edit-form">
+                    <label htmlFor={`edit-title-${board.board_id}`}>
+                        Board Title
+                    </label>
                     <input
+                        id={`edit-title-${board.board_id}`}
                         type="text"
                         value={title}
                         onChange={(event) => setTitle(event.target.value)}
                     />
+
+                    <label htmlFor={`edit-owner-${board.board_id}`}>
+                        Owner Name
+                    </label>
                     <input
+                        id={`edit-owner-${board.board_id}`}
                         type="text"
                         value={owner}
                         onChange={(event) => setOwner(event.target.value)}
                     />
 
-                    <p>{error}</p>
+                    {error && <p role="alert">{error}</p>}
 
                     <button type="button" onClick={handleSave}>
                         Save
@@ -56,24 +66,32 @@ function Board({ board, onBoardSelect, onBoardDelete, onBoardUpdate }) {
                 </div>
             ) : (
                 <>
-                    <h2>{board.title}</h2>
-                    <p>by {board.owner}</p>
-                <button type="button" onClick={(event) => {
-                event.stopPropagation();
-                setTitle(board.title);
-                setOwner(board.owner);
-                setError("");
-                setIsEditing(true);
-            }}>
-                Edit
-            </button>
+                    <button
+                        type="button"
+                        className="board-select"
+                        aria-pressed={isSelected}
+                        onClick={() => onBoardSelect(board.board_id)}
+                    >
+                        <span>{board.title}</span>
+                        <span>by {board.owner}</span>
+                    </button>
+                    <button type="button" className="board-edit-button"
+                        onClick={() => {
+                            setTitle(board.title);
+                            setOwner(board.owner);
+                            setError("");
+                            setIsEditing(true);
+                        }}>
+                        Edit
+                    </button>
 
-            <button type="button" onClick={(event) => {
-                event.stopPropagation();
-                onBoardDelete(board.board_id);
-            }}>
-                Delete
-            </button>
+                    <button type="button"
+                        className="board-delete-button"
+                        onClick={() => {
+                            onBoardDelete(board.board_id);
+                        }}>
+                        Delete
+                    </button>
                 </>
 
             )}
