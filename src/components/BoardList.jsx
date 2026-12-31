@@ -1,12 +1,13 @@
 import Board from './Board.jsx';
 
-function BoardList({ boards, onBoardSelect, onBoardDelete, onBoardUpdate  }) {
+function BoardList({ boards, selectedBoardId, onBoardSelect, onBoardDelete, onBoardUpdate  }) {
     return (
         <div>
             {boards.map((board) => (
                 <Board 
                     key={board.board_id} 
                     board={board} 
+                    isSelected={board.board_id === selectedBoardId}
                     onBoardSelect={onBoardSelect}
                     onBoardDelete={onBoardDelete}
                     onBoardUpdate={onBoardUpdate}

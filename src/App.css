@@ -1,9 +1,61 @@
 .app {
   padding: 30px;
-  font-family: 'Lora', serif;
+  font-family: "DM Sans", Inter, ui-sans-serif, sans-serif;
 }
 
 .app main {
+  margin-top: 24px;
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.board-sidebar {
+  flex: 0 0 280px;
+  background-color: #f8f5ee;
+  border-radius: 16px;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.app main > :last-child {
+  flex: 1;
+  min-width: 0;
+}
+.board-sidebar > h2 {
+  font-size: 22px;
+  margin: 0 0 16px;
+  color: #30343b;
+}
+
+.new-board-button {
+  width: 100%;
+  padding: 12px;
+  background-color: #dce8d5;
+  color: #30343b;
+  border: none;
+  border-radius: 8px;
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 16px;
+}
+@media (max-width: 768px) {
+    .app {
+        padding: 16px;
+    }
+
+    .app main {
+        flex-direction: column;
+    }
+
+    .board-sidebar {
+        flex: none;
+        width: 100%;
+    }
+
+    .app main > :last-child {
+        width: 100%;
+    }
 }

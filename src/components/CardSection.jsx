@@ -18,7 +18,7 @@ const convertFromAPI = apiCard => {
 };
 
 
-const CardSection = ({ selectedBoardId, openNewCard, setOpenNewCard }) => {
+const CardSection = ({ selectedBoardId, selectedBoardTitle, openNewCard, setOpenNewCard }) => {
   const [cards, setCards] = useState([]);
 
   const createCard = (CardData) => {
@@ -109,6 +109,7 @@ const CardSection = ({ selectedBoardId, openNewCard, setOpenNewCard }) => {
       {selectedBoardId && (
         <CardList
           cards={cards}
+          selectedBoardTitle={selectedBoardTitle}
           handleLikesCount={handleLikesCount}
           deleteCard={deleteCard}
         />

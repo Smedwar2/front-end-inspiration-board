@@ -14,6 +14,10 @@ function App() {
   const [showBoardForm, setShowBoardForm] = useState(false);
   const [openNewCard, setOpenNewCard] = useState(false);
 
+  const selectedBoard = boards.find(
+    (board) => board.board_id === selectedBoardId
+);
+
   useEffect(() => {
     getBoardsAPI()
       .then((data) => {
@@ -88,22 +92,30 @@ function App() {
         />
       </div>
 
-      <p>Selected Board ID: {selectedBoardId}</p>
-      <main>
-        <button type="button" onClick={() => setShowBoardForm(!showBoardForm)}>
-          {showBoardForm ? "Hide Form" : "New Board"} </button>
-        {showBoardForm && <NewBoardForm createNewBoard={createNewBoard} />}
-        <BoardList boards={boards}
-          onBoardSelect={handleBoardSelect}
-          onBoardDelete={deleteBoard}
-          onBoardUpdate={updateBoard}
-        />
 
-        <CardSection
-          selectedBoardId={selectedBoardId}
-          openNewCard={openNewCard}
-          setOpenNewCard={setOpenNewCard}
-        />
+      <main>
+        <aside className="board-sidebar">
+          <h2>My Boards</h2>
+          <button
+          className="new-board-button"
+          type="button"
+          onClick={() => setShowBoardForm(!showBoardForm)}>
+            {showBoardForm ? "Hide Form" : "New Board"} </button>
+
+          {showBoardForm && <NewBoardForm createNewBoard={createNewBoard} />}
+          <BoardList boards={boards}
+            selectedBoardId={selectedBoardId}
+            onBoardSelect={handleBoardSelect}
+            onBoardDelete={deleteBoard}
+            onBoardUpdate={updateBoard}
+          />
+          </aside>
+          <CardSection
+            selectedBoardTitle={selectedBoard?.title}
+            selectedBoardId={selectedBoardId}
+            openNewCard={openNewCard}
+            setOpenNewCard={setOpenNewCard}
+          />
       </main>
     </div>
 

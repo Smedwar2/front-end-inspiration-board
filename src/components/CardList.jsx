@@ -21,7 +21,7 @@ const sortCards = (SelectedCards, sortValue) => {
   return SelectedCards;
 };
 
-const CardList = ({ cards, handleLikesCount, deleteCard }) => {
+const CardList = ({ cards, selectedBoardTitle, handleLikesCount, deleteCard }) => {
 
   const [sortOption, setSortOption] = useState('none');
   const SortedCards = sortCards(cards, sortOption);
@@ -31,9 +31,11 @@ const CardList = ({ cards, handleLikesCount, deleteCard }) => {
     <section className='card-section'>
 
       <div className='card-container'>
+        <h2 className='card-title'>{selectedBoardTitle}</h2>
+
         {cards.length > 0 && (
           <>
-            <h2 className='card-title'> Breakdown steps </h2>
+
             <div className='sort-option'>
               <label htmlFor='sort-select' className='sort-control'> Sort By </label>
 
@@ -69,6 +71,7 @@ const CardList = ({ cards, handleLikesCount, deleteCard }) => {
 }
 CardList.propTypes = {
   cards: PropTypes.array.isRequired,
+  selectedBoardTitle: PropTypes.string,
   handleLikesCount: PropTypes.func.isRequired,
   deleteCard: PropTypes.func.isRequired,
 };

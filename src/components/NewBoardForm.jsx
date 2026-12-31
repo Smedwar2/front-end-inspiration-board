@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import './NewBoardForm.css';
 
 
 
@@ -28,15 +29,28 @@ createNewBoard(title, owner)
     });
 }
     return (
-        <form onSubmit={handleSubmit}>
-            <label>Board Title</label>
-            <input type="text" value={title}  onChange={(event) => setTitle(event.target.value)} />
-            <label>Owner Name</label>
-            <input type="text"  value={owner} onChange={(event) => setOwner(event.target.value)}/>
-            <p>{error}</p>
+    <form className="new-board-form" onSubmit={handleSubmit}>
+        <label htmlFor="board-title">Board Title</label>
+        <input
+            id="board-title"
+            type="text"
+            value={title}
+            onChange={(event) => setTitle(event.target.value)}
+        />
+
+        <label htmlFor="board-owner">Owner Name</label>
+        <input
+            id="board-owner"
+            type="text"
+            value={owner}
+            onChange={(event) => setOwner(event.target.value)}
+        />
+
+        {error && <p role="alert">{error}</p>}
+
         <button type="submit">Create Board</button>
-        </form>
-    );
+    </form>
+);
 }
 
 export default NewBoardForm;
